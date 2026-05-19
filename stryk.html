@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tokyo Revengers Absolute Interactive Database and Lore Compendium">
+    <meta name="author" content="Yura - UI/UX Motion Engineer">
+    <meta name="theme-color" content="#000000">
+    <title>Tokyo Revengers | System Override V5</title>
+    <link rel="stylesheet" href="stryk.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,400;1,900&family=Noto+Sans+JP:wght@400;900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="manga-body-root">
+    
+    <svg style="display: none;" aria-hidden="true" width="0" height="0">
+        <defs>
+            <filter id="manga-glitch-fx" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="3" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <filter id="manga-duotone-filter">
+                <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+                <feComponentTransfer color-interpolation-filters="sRGB">
+                    <feFuncR type="table" tableValues="0.02 0.98"></feFuncR>
+                    <feFuncG type="table" tableValues="0.02 0.02"></feFuncG>
+                    <feFuncB type="table" tableValues="0.02 0.02"></feFuncB>
+                </feComponentTransfer>
+            </filter>
+            <filter id="chromatic-aberration">
+                <feOffset dx="4" dy="0" in="SourceGraphic" result="red-shift"/>
+                <feOffset dx="-4" dy="0" in="SourceGraphic" result="blue-shift"/>
+                <feOffset dx="0" dy="0" in="SourceGraphic" result="green-shift"/>
+                <feComponentTransfer in="red-shift" result="red-channel">
+                    <feFuncR type="identity"></feFuncR>
+                    <feFuncG type="discrete" tableValues="0"></feFuncG>
+                    <feFuncB type="discrete" tableValues="0"></feFuncB>
+                </feComponentTransfer>
+                <feComponentTransfer in="green-shift" result="green-channel">
+                    <feFuncR type="discrete" tableValues="0"></feFuncR>
+                    <feFuncG type="identity"></feFuncG>
+                    <feFuncB type="discrete" tableValues="0"></feFuncB>
+                </feComponentTransfer>
+                <feComponentTransfer in="blue-shift" result="blue-channel">
+                    <feFuncR type="discrete" tableValues="0"></feFuncR>
+                    <feFuncG type="discrete" tableValues="0"></feFuncG>
+                    <feFuncB type="identity"></feFuncB>
+                </feComponentTransfer>
+                <feBlend mode="screen" in="red-channel" in2="green-channel" result="rg-blend"/>
+                <feBlend mode="screen" in="rg-blend" in2="blue-channel" result="final-aberration"/>
+            </filter>
+            <clipPath id="manga-panel-clip">
+                <polygon points="0 0, 100% 2%, 98% 100%, 2% 98%" />
+            </clipPath>
+        </defs>
+    </svg>
+
+    <div id="dynamic-bg" class="parallax-layer-back"></div>
+    <div class="manga-halftone-overlay"></div>
+    <div class="noise-grain-overlay"></div>
+    <div id="fx-layer" class="fx-container"></div>
+    <div id="impact-frame" class="impact-flash-screen"></div>
+
+    <div class="cursor-crosshair">
+        <div class="crosshair-center"></div>
+        <div class="crosshair-ring"></div>
+        <div class="crosshair-tracker"></div>
+        <div class="crosshair-coordinates" id="cursor-coords">X:000 Y:000</div>
+    </div>
+
+    <div class="system-hud-lines">
+        <div class="hud-line hud-top"></div>
+        <div class="hud-line hud-bottom"></div>
+        <div class="hud-line hud-left"></div>
+        <div class="hud-line hud-right"></div>
+        <div class="hud-corner-marker top-left"></div>
+        <div class="hud-corner-marker top-right"></div>
+        <div class="hud-corner-marker bottom-left"></div>
+        <div class="hud-corner-marker bottom-right"></div>
+    </div>
+
+    <header class="manga-header">
+        <nav class="manga-navigation">
+            <div class="nav-brand-container">
+                <span class="nav-brand-icon">東京</span>
+                <span class="nav-brand-text">KANTO DB</span>
+            </div>
+            <div class="nav-links-wrapper">
+                <ul class="nav-links">
+                    <li><a href="#gangs" data-hover="SYNDICATE">SYNDICATE</a></li>
+                    <li><a href="#territory" data-hover="TERRITORY">TERRITORY</a></li>
+                    <li><a href="#armory" data-hover="ARMORY">ARMORY</a></li>
+                    <li><a href="#database" data-hover="ROSTER">ROSTER</a></li>
+                </ul>
+            </div>
+            <div class="system-status-indicator">
+                <div class="status-dot"></div>
+                <span class="status-text">NETWORK SECURE</span>
+            </div>
+        </nav>
+
+        <div class="header-hero-content">
+            <div class="title-wrapper">
+                <div class="top-tagline">
+                    <span class="glitch-text-sm" data-text="LEVEL 5 CLEARANCE REQUIRED">LEVEL 5 CLEARANCE REQUIRED</span>
+                </div>
+                <h1 id="main-title" class="anime-stroke-title">TOKYO MANJI</h1>
+                <div class="sub-headline-wrapper">
+                    <h3 id="gang-name" class="slanted-headline">Toman</h3>
+                    <div class="barcode/-fake"></div>
+                </div>
+            </div>
+            
+            <div class="gang-switch-container">
+                <div class="speech-bubble">
+                    <span class="bubble-text">MADE BY YURA KUSEN</span>
+                </div>
+                <button id="gang-switcher" class="gang-manga-button" aria-label="Switch Gang">
+                    <span id="gang-logo-text">東卍</span>
+                    <div class="button-radar-sweep"></div>
+                    <div class="button-border-pulse"></div>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content-area">
+        <div class="info-split-layout">
+            <section id="gangs" class="hero-manga-panel">
+                <div class="panel-inner-content">
+                    <div class="panel-text-box">
+                        <div class="gang-stats-row">
+                            <div class="stat-box">
+                                <span class="stat-num" id="stat-members">150+</span>
+                                <span class="stat-label">ACTIVE TROOPS</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-num" id="stat-gen">1st</span>
+                                <span class="stat-label">GENERATION</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-num" id="stat-status">ACTIVE</span>
+                                <span class="stat-label">SYNDICATE STATUS</span>
+                            </div>
+                        </div>
+                        <p id="gang-desc" class="manga-description-text">
+                            Built on brotherhood. Their goal is to create a new era for delinquents.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="manifesto" class="manifesto-section">
+                <div class="manifesto-box">
+                    <h3 class="manifesto-title">CREDO & LAWS</h3>
+                    <div class="manifesto-content-wrapper">
+                        <ul id="gang-rules" class="manifesto-list"></ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="middle-tier-layout">
+            <section class="territory-control-section" id="territory">
+                <div class="section-header-slash">
+                    <h2 class="syncopate-font">TERRITORY INFLUENCE</h2>
+                </div>
+                <div class="districts-container" id="districts-container"></div>
+            </section>
+
+            <section class="timeline-history-section" id="history">
+                <div class="section-header-slash">
+                    <h2 class="syncopate-font">GANG TIMELINE</h2>
+                </div>
+                <div class="timeline-container" id="timeline-container"></div>
+            </section>
+        </div>
+
+        <section class="armory-showcase-section" id="armory">
+            <div class="section-divider">
+                <div class="divider-line-left"></div>
+                <span class="divider-text">GANG ARMORY & FLEET</span>
+                <div class="divider-line-right"></div>
+            </div>
+            <div class="armory-grid" id="armory-container"></div>
+        </section>
+
+        <div class="section-divider">
+            <div class="divider-line-left"></div>
+            <span class="divider-text">ELITE ROSTER DATABASE</span>
+            <div class="divider-line-right"></div>
+        </div>
+
+        <section id="members-container" class="manga-character-grid"></section>
+        
+    </main>
+
+    <footer class="manga-footer-section">
+        <div class="footer-top">
+            <div class="footer-col">
+                <h4 class="footer-heading">DISTRICTS</h4>
+                <div class="footer-links-grid">
+                    <a href="#" class="footer-link-item">Shibuya Core</a>
+                    <a href="#" class="footer-link-item">Shinjuku Limits</a>
+                    <a href="#" class="footer-link-item">Yokohama Bay</a>
+                    <a href="#" class="footer-link-item">Roppongi Night</a>
+                    <a href="#" class="footer-link-item">Kabukicho Dark</a>
+                    <a href="#" class="footer-link-item">Minato Harbor</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">ARCHIVES</h4>
+                <div class="footer-links-grid">
+                    <a href="#" class="footer-link-item">Bloody Halloween</a>
+                    <a href="#" class="footer-link-item">Christmas Showdown</a>
+                    <a href="#" class="footer-link-item">Kanto Incident</a>
+                    <a href="#" class="footer-link-item">Three Deities</a>
+                    <a href="#" class="footer-link-item">Time Leap Logs</a>
+                    <a href="#" class="footer-link-item">Brahman Records</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">SYSTEM CORE</h4>
+                <div class="footer-links-grid">
+                    <a href="#" class="footer-link-item">UI Engine v5.0</a>
+                    <a href="#" class="footer-link-item">Manga CSS Framework</a>
+                    <a href="#" class="footer-link-item">Particle JS Engine</a>
+                    <a href="#" class="footer-link-item">Flush System Cache</a>
+                    <a href="#" class="footer-link-item">Initiate Reboot</a>
+                    <a href="#" class="footer-link-item">Admin Access</a>
+                </div>
+            </div>
+        </div>
+        <div class="marquee-wrapper">
+            <div class="marquee-content">
+                <p>WARNING // RESTRICTED ACCESS // TOKYO REVENGERS DATABASE // UNKNOWN TIME LEAPER DETECTED // WARNING // RESTRICTED ACCESS // TOKYO REVENGERS DATABASE // UNKNOWN TIME LEAPER DETECTED //</p>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <span class="copyright-text">© 2026 Kanto Underground Data Organization. Developed with maximum motion specs. YURA KUSEN</span>
+            <div class="server-load-indicator">
+                <span class="load-label">CPU LOAD:</span>
+                <div class="load-bar"><div class="load-fill" style="width: 87%;"></div></div>
+            </div>
+            <span class="system-status-ok">SYSTEM NORMAL</span>
+        </div>
+    </footer>
+
+    <div id="character-modal" class="modal-overlay-ui">
+        <div class="manga-modal-window">
+            <div class="modal-decorative-border"></div>
+            <div class="modal-corner-accent top-l"></div>
+            <div class="modal-corner-accent top-r"></div>
+            <div class="modal-corner-accent bot-l"></div>
+            <div class="modal-corner-accent bot-r"></div>
+            
+            <button id="close-modal" class="close-manga-btn-ui">
+                <span class="btn-text">TERMINATE</span>
+                <span class="btn-x">X</span>
+            </button>
+            
+            <div class="modal-layout-grid">
+                <div class="modal-image-panel">
+                    <img id="modal-img" src="" alt="Character Profile">
+                    <div class="image-scanline-fx"></div>
+                    <div class="image-glitch-layer"></div>
+                    <div class="image-corner-tl"></div>
+                    <div class="image-corner-br"></div>
+                    <div class="target-reticle"></div>
+                </div>
+                
+                <div class="modal-data-panel">
+                    <div class="modal-header-group">
+                        <h2 id="modal-name" class="modal-character-name">Name</h2>
+                        <div class="modal-tags">
+                            <span id="modal-role" class="manga-role-tag">Role</span>
+                            <span id="modal-status" class="manga-status-tag">Status</span>
+                            <span id="modal-division" class="manga-div-tag">Division</span>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-tabs-container">
+                        <div class="modal-tab-headers">
+                            <button class="tab-btn active" data-target="tab-stats">COMBAT METRICS</button>
+                            <button class="tab-btn" data-target="tab-lore">PERSONAL LORE</button>
+                            <button class="tab-btn" data-target="tab-gear">SIGNATURE GEAR</button>
+                        </div>
+                        
+                        <div class="modal-tab-content active" id="tab-stats">
+                            <div class="modal-advanced-stats">
+                                <div class="stat-bar-group">
+                                    <span class="bar-label">STRIKING</span>
+                                    <div class="bar-track"><div class="bar-fill" id="stat-power" style="width: 0%;"></div></div>
+                                    <span class="bar-value" id="val-power">0</span>
+                                </div>
+                                <div class="stat-bar-group">
+                                    <span class="bar-label">AGILITY</span>
+                                    <div class="bar-track"><div class="bar-fill" id="stat-speed" style="width: 0%;"></div></div>
+                                    <span class="bar-value" id="val-speed">0</span>
+                                </div>
+                                <div class="stat-bar-group">
+                                    <span class="bar-label">TACTICS</span>
+                                    <div class="bar-track"><div class="bar-fill" id="stat-intel" style="width: 0%;"></div></div>
+                                    <span class="bar-value" id="val-intel">0</span>
+                                </div>
+                                <div class="stat-bar-group">
+                                    <span class="bar-label">DEVOTION</span>
+                                    <div class="bar-track"><div class="bar-fill" id="stat-loyalty" style="width: 0%;"></div></div>
+                                    <span class="bar-value" id="val-loyalty">0</span>
+                                </div>
+                                <div class="stat-radar-chart-placeholder">
+                                    <div class="radar-circle"></div>
+                                    <div class="radar-circle"></div>
+                                    <div class="radar-circle"></div>
+                                    <div class="radar-cross"></div>
+                                    <div class="radar-cross alt"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-tab-content" id="tab-lore">
+                            <div class="modal-desc-box">
+                                <p id="modal-desc" class="modal-character-desc">Description</p>
+                                <div class="lore-quote-box">
+                                    <span class="quote-mark">"</span>
+                                    <p id="modal-quote" class="lore-quote-text">Quote goes here.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-tab-content" id="tab-gear">
+                            <div class="gear-showcase">
+                                <div class="gear-item">
+                                    <div class="gear-icon">🏍️</div>
+                                    <div class="gear-details">
+                                        <h5 class="gear-title">Vehicle</h5>
+                                        <p class="gear-value" id="modal-bike">Honda CB250T</p>
+                                    </div>
+                                </div>
+                                <div class="gear-item">
+                                    <div class="gear-icon">🗡️</div>
+                                    <div class="gear-details">
+                                        <h5 class="gear-title">Weapon of Choice</h5>
+                                        <p class="gear-value" id="modal-weapon">Fists</p>
+                                    </div>
+                                </div>
+                                <div class="gear-item">
+                                    <div class="gear-icon">🧥</div>
+                                    <div class="gear-details">
+                                        <h5 class="gear-title">Uniform Style</h5>
+                                        <p class="gear-value" id="modal-outfit">Standard Black Tokko-fuku</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gangsData = [
+            {
+                id: 'toman',
+                logo: '東卍',
+                title: 'TOKYO MANJI GANG',
+                name: 'Toman',
+                membersCount: '150+ Elite',
+                generation: '1st Generation',
+                status: 'ACTIVE FACTION',
+                rules: [
+                    'Protect your comrades at all costs without hesitation.',
+                    'Never involve civilians or family members in gang affairs.',
+                    'Settle all disputes fairly, face to face, with your fists.'
+                ],
+                desc: 'The golden era of Tokyo. Founded by Mikey, Draken, Baji, Mitsuya, Pah-chin, and Kazutora. They aim to create a new, honorable era for delinquents based on true brotherhood and mutual respect, fighting against the corruption of the underground.',
+                themeMain: '#ffcc00', 
+                themeSec: '#000000',  
+                bgImage: 'https://images.unsplash.com/photo-1542051812871-7575008c2874?q=80&w=1920',
+                fxClass: 'fx-sparks', 
+                territories: [
+                    { name: 'Shibuya Ward', control: 95 },
+                    { name: 'Shinjuku Area', control: 70 },
+                    { name: 'Minato District', control: 40 },
+                    { name: 'Meguro Zone', control: 60 }
+                ],
+                timeline: [
+                    { year: '2003', event: 'Founding of Toman at Musashi Shrine by the six original members.' },
+                    { year: '2005', event: 'Moebius Incident & Draken\'s survival secured by Takemichi.' },
+                    { year: '2005', event: 'Bloody Halloween battle vs Valhalla resulting in tragic losses.' }
+                ],
+                armory: [
+                    { type: 'Vehicle', name: 'Honda CB250T (Babu)', desc: 'Mikey\'s legendary motorcycle.' },
+                    { type: 'Vehicle', name: 'Kawasaki Zephyr 400', desc: 'Draken\'s custom tuned bike.' },
+                    { type: 'Uniform', name: 'Black Tokko-fuku', desc: 'Custom tailored by Mitsuya with golden embroidery.' }
+                ],
+                members: [
+                    { 
+                        name: 'Mikey (Manjiro Sano)', role: 'President', status: 'Alive', div: 'HQ',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/e/ec/Manjiro_Sano_%28Manga%29.png/revision/latest?cb=20220411113816', 
+                        desc: 'The Invincible Mikey. A prodigy in martial arts whose signature roundhouse kick can knock out opponents instantly. Carries a dark emptiness inside that threatens to consume him if left unchecked by his friends.',
+                        quote: 'Whenever a friend of yours is hurting, I\'ll be there to protect them.',
+                        gear: { bike: 'Honda CB250T (Babu)', weapon: 'Signature Roundhouse Kick', outfit: 'Over-the-shoulder President Jacket' },
+                        stats: { power: 100, speed: 98, intel: 75, loyalty: 85 }
+                    },
+                    { 
+                        name: 'Draken (Ken Ryuguji)', role: 'Vice President', status: 'Alive', div: 'HQ',
+                        img: 'https://static.wikia.nocookie.net/tokyorevengers/images/9/9c/%D0%9A%D0%B5%D0%BD_%D0%A0%D1%8E%D0%B3%D1%83%D0%B4%D0%B6%D0%B8_%28%D0%9C%D0%B0%D0%BD%D0%B3%D0%B0%29.png/revision/latest/scale-to-width-down/1200?cb=20220413030011&path-prefix=ru', 
+                        desc: 'The heart of Toman. He acts as Mikey\'s moral compass and conscience. Recognizable by his dragon tattoo and braided hair. He grew up in the red-light district, making him mature beyond his years.',
+                        quote: 'You don\'t have to bow your head. Just have a heart that cares for others.',
+                        gear: { bike: 'Kawasaki Zephyr 400', weapon: 'Raw Brawler Strength', outfit: 'Patterned Cardigan / Vice President Uniform' },
+                        stats: { power: 92, speed: 80, intel: 85, loyalty: 100 }
+                    },
+                    { 
+                        name: 'Takemichi Hanagaki', role: '1st Div Captain', status: 'Alive', div: '1st Division',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/8/8b/Takemichi_Hanagaki_%282005_-_Manga%29.png/revision/latest?cb=20220413105802', 
+                        desc: 'The Crybaby Hero. He leaps through time to save Hina and changes the future through sheer willpower. Despite lacking physical strength, his endurance and refusal to give up inspire the entire gang.',
+                        quote: 'I\'m not giving up! I have a reason to not give up!',
+                        gear: { bike: 'Yamaha XJR400 (Gifted)', weapon: 'Indestructible Willpower', outfit: 'Classic Toman Tokko-fuku / Casual Punk' },
+                        stats: { power: 30, speed: 40, intel: 65, loyalty: 200 }
+                    },
+                    { 
+                        name: 'Chifuyu Matsuno', role: '1st Div Vice', status: 'Alive', div: '1st Division',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/c/c9/Chifuyu_Matsuno_%28Manga%29.png/revision/latest/scale-to-width-down/1200?cb=20220411055022', 
+                        desc: 'Fiercely loyal to Baji and Takemichi. The brains behind many of Takemichi\'s operations and his closest confidant in the time-leaping missions.',
+                        quote: 'I\'ll stay by your side until the very end, partner.',
+                        gear: { bike: 'Suzuki GSX250E', weapon: 'Street Fighting', outfit: 'Toman Uniform / Oversized Sweaters' },
+                        stats: { power: 75, speed: 82, intel: 88, loyalty: 100 }
+                    },
+                    { 
+                        name: 'Takashi Mitsuya', role: '2nd Div Captain', status: 'Alive', div: '2nd Division',
+                        img: 'https://i.pinimg.com/564x/31/90/93/3190931153d28baa24e44ff950b369b8.jpg', 
+                        desc: 'The peacemaker of Toman. A talented fashion designer who crafted the gang\'s iconic uniforms. Takes care of his younger sisters and acts as the mature older brother figure for the gang.',
+                        quote: 'No matter how tough things get, always use your strength to protect.',
+                        gear: { bike: 'Suzuki Impulse', weapon: 'Agile Striking', outfit: 'Custom Tailored Toman Uniform' },
+                        stats: { power: 85, speed: 85, intel: 92, loyalty: 95 }
+                    },
+                    { 
+                        name: 'Nahoya Kawata', role: '4th Div Captain', status: 'Alive', div: '4th Division',
+                        img: 'https://i.pinimg.com/736x/f0/22/a7/f022a736b1387a2ad190409e01be7b12.jpg', 
+                        desc: 'Known as "Smiley". He beats his enemies to a pulp while keeping a terrifyingly cheerful smile on his face. Fiercely protective of his twin brother Angry.',
+                        quote: 'I\'m gonna crush them all into little pieces while smiling!',
+                        gear: { bike: 'Yamaha RZ250', weapon: 'Aggressive Boxing', outfit: 'Toman Uniform / Peach Hair styling' },
+                        stats: { power: 88, speed: 90, intel: 70, loyalty: 90 }
+                    }
+                ]
+            },
+            {
+                id: 'valhalla',
+                logo: '芭覇',
+                title: 'HEADLESS ANGEL',
+                name: 'Valhalla',
+                membersCount: '300+ Thugs',
+                generation: 'Unknown Structure',
+                status: 'ABSORBED FACTION',
+                rules: [
+                    'Create ultimate chaos and fear.',
+                    'Destroy Tokyo Manji Gang completely.',
+                    'There are no rules in a street fight. Win at all costs.'
+                ],
+                desc: 'A massive syndicate with no official leader, operating like a headless angel. Their sole purpose is brutality and the annihilation of Toman during the Bloody Halloween conflict, secretly orchestrated from the shadows.',
+                themeMain: '#ffffff', 
+                themeSec: '#111111',  
+                bgImage: 'https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=1920',
+                fxClass: 'fx-glitch-layer', 
+                territories: [
+                    { name: 'Abandoned Yards', control: 100 },
+                    { name: 'Shinjuku Outskirts', control: 65 },
+                    { name: 'Ikebukuro Dark Alleys', control: 45 },
+                    { name: 'Roppongi Borders', control: 25 }
+                ],
+                timeline: [
+                    { year: '2005', event: 'Formation orchestrated in the shadows by Kisaki.' },
+                    { year: '2005', event: 'Recruitment of Kazutora Hanemiya as the anti-Mikey weapon.' },
+                    { year: '2005', event: 'Defeat and absorption into Toman post-Bloody Halloween.' }
+                ],
+                armory: [
+                    { type: 'Uniform', name: 'White Bomber Jackets', desc: 'Distinctive white jackets with the headless angel logo.' },
+                    { type: 'Weapon', name: 'Steel Pipes & Knives', desc: 'Valhalla members have no honor and use lethal weapons freely.' },
+                    { type: 'Vehicle', name: 'Stolen Motorcycles', desc: 'Various untraced bikes used for hit-and-run attacks.' }
+                ],
+                members: [
+                    { 
+                        name: 'Shuji Hanma', role: 'Acting Leader', status: 'Alive', div: 'Command',
+                        img: 'https://i.pinimg.com/736x/1a/4e/8a/1a4e8aecd486195ed6a40455314c7442.jpg', 
+                        desc: 'The "Zombie". He blocks Mikey\'s kicks with bare hands and follows Kisaki just for the thrill of the chaos. Has "Sin" and "Punishment" tattooed on his hands.',
+                        quote: 'This is turning into a real circus. Entertain me more!',
+                        gear: { bike: 'Unknown Heavy Cruiser', weapon: 'Endurance & Brawling', outfit: 'Valhalla White Bomber' },
+                        stats: { power: 93, speed: 85, intel: 78, loyalty: 20 }
+                    },
+                    { 
+                        name: 'Kazutora Hanemiya', role: 'Number 3', status: 'Incarcerated', div: 'Assault',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/c/c2/Kazutora_Hanemiya_%282005_-_Manga%29.png/revision/latest?cb=20220411055036', 
+                        desc: 'A founding member of Toman whose mind snapped under guilt. He deeply believes that killing his enemy (Mikey) makes him a hero, twisting his own logic to cope with trauma.',
+                        quote: 'If you kill people, you\'re a bad guy. But if you kill enemies, you\'re a hero.',
+                        gear: { bike: 'Kawasaki KH400', weapon: 'Steel Pipe', outfit: 'Valhalla Bomber / Earring with Bell' },
+                        stats: { power: 86, speed: 90, intel: 60, loyalty: 40 }
+                    },
+                    { 
+                        name: 'Keisuke Baji', role: 'Infiltrator', status: 'Deceased', div: 'Special Ops',
+                        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDElibE3wu_bO5ebXanJhNCUDITEkvoUesGQ&s', 
+                        desc: 'Left Toman to join Valhalla, acting as a traitor to expose Kisaki\'s plot. Willing to take on the hatred of his friends and die just to protect the founding members.',
+                        quote: 'I\'ll handle this myself. Toman is my treasure.',
+                        gear: { bike: 'Suzuki GSX250E', weapon: 'Ferocious Striking', outfit: 'Valhalla Bomber over black tee' },
+                        stats: { power: 92, speed: 88, intel: 82, loyalty: 100 }
+                    },
+                    { 
+                        name: 'Chome', role: 'Captain', status: 'Alive', div: 'Frontline',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/6/65/Chome_%28Manga%29.png/revision/latest?cb=20220411060521', 
+                        desc: 'A ruthless fighter recruited from juvenile detention specifically to take down Draken. Fights using acrobatic locks and holds.',
+                        quote: 'Time to break the dragon\'s wings.',
+                        gear: { bike: 'None', weapon: 'Grappling & Joint Locks', outfit: 'Standard Valhalla uniform' },
+                        stats: { power: 80, speed: 75, intel: 45, loyalty: 60 }
+                    },
+                    { 
+                        name: 'Tetta Kisaki', role: 'Shadow Master', status: 'Deceased', div: 'Shadow Command',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/6/6c/Tetta_Kisaki_%282005_-_Manga%29.png/revision/latest?cb=20220411045422', 
+                        desc: 'The true mastermind behind Valhalla. A manipulative genius who uses people as pawns to reach the absolute top of Tokyo\'s underworld, driven by a twisted obsession.',
+                        quote: 'I will become the moon that shines in his darkness.',
+                        gear: { bike: 'None', weapon: 'Manipulation & Firearms', outfit: 'Tailored Suits / Glasses' },
+                        stats: { power: 40, speed: 50, intel: 100, loyalty: 0 }
+                    }
+                ]
+            },
+            {
+                id: 'tenjiku',
+                logo: '天竺',
+                title: 'YOKOHAMA EMPIRE',
+                name: 'Tenjiku',
+                membersCount: '400+ Soldiers',
+                generation: 'S-62 Gen',
+                status: 'DISBANDED',
+                rules: [
+                    'Absolute, unquestioning obedience to the King.',
+                    'Crush all opposition without mercy or hesitation.',
+                    'Turn the criminal world into an empire of fear.'
+                ],
+                desc: 'The most ruthless syndicate based in Yokohama. Led by the infamous S-62 Generation, they aim to crush Toman and build an empire of pure violence, utilizing seasoned criminals.',
+                themeMain: '#dc143c', 
+                themeSec: '#ffffff',  
+                bgImage: 'https://images.unsplash.com/photo-1493780474015-ba834fd0ce2f?q=80&w=1920',
+                fxClass: 'fx-rain-layer', 
+                territories: [
+                    { name: 'Yokohama Central', control: 100 },
+                    { name: 'Bayside Docks', control: 95 },
+                    { name: 'Tokyo Borders', control: 50 },
+                    { name: 'Kawasaki Zone', control: 80 }
+                ],
+                timeline: [
+                    { year: '2006', event: 'Establishment by Izana Kurokawa uniting S-62.' },
+                    { year: '2006', event: 'Tragic assassination of Emma Sano to break Mikey.' },
+                    { year: '2006', event: 'Kanto Incident: The final bloody clash with Toman.' }
+                ],
+                armory: [
+                    { type: 'Uniform', name: 'Crimson Coats', desc: 'Long red coats with the Tenjiku skull and kanji.' },
+                    { type: 'Weapon', name: 'Telescopic Batons', desc: 'Favored by the Haitani brothers for brutal strikes.' },
+                    { type: 'Asset', name: 'Yokohama Port', desc: 'Complete control over the smuggling routes.' }
+                ],
+                members: [
+                    { 
+                        name: 'Izana Kurokawa', role: 'President', status: 'Deceased', div: 'King',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/8/8f/Izana_Kurokawa_%28Manga%29.png/revision/latest?cb=20220411060906', 
+                        desc: 'Mikey\'s adoptive brother. Driven by immense jealousy and a freezing void in his heart, his combat senses are unmatched, capable of predicting and countering Mikey.',
+                        quote: 'I will strip away everything you hold dear, Manjiro.',
+                        gear: { bike: 'Custom Chopper', weapon: 'Absolute Combat Senses', outfit: 'Red Tenjiku Long Coat / Hanafuda Earrings' },
+                        stats: { power: 98, speed: 99, intel: 88, loyalty: 10 }
+                    },
+                    { 
+                        name: 'Kakucho', role: 'First King', status: 'Alive', div: 'Four Kings',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/2/2f/Kakucho_%28Manga%29.png/revision/latest/scale-to-width-down/1200?cb=20220411060512', 
+                        desc: 'Takemichi\'s childhood friend. He is the strongest brawler in Tenjiku and fiercely loyal only to Izana, acting as his ultimate shield and spear.',
+                        quote: 'My life belongs solely to Izana.',
+                        gear: { bike: 'Street Fighter Bike', weapon: 'Devastating Hooks', outfit: 'Tenjiku Coat with facial scar' },
+                        stats: { power: 96, speed: 88, intel: 75, loyalty: 100 }
+                    },
+                    { 
+                        name: 'Ran Haitani', role: 'Heavenly King', status: 'Alive', div: 'Four Kings',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/4/4e/Ran_Haitani_%282006_-_Manga%29.png/revision/latest?cb=20220412163838', 
+                        desc: 'The older, charismatic Haitani brother. Uses a telescopic baton to ruthlessly execute his opponents in street fights, treating violence as an aesthetic art.',
+                        quote: 'Let\'s make this a beautiful tragedy.',
+                        gear: { bike: 'Luxury Custom Bike', weapon: 'Telescopic Baton', outfit: 'Tenjiku Coat / Braided Hair' },
+                        stats: { power: 88, speed: 82, intel: 86, loyalty: 70 }
+                    },
+                    { 
+                        name: 'Rindo Haitani', role: 'Heavenly King', status: 'Alive', div: 'Four Kings',
+                        img: 'https://static.wikia.nocookie.net/tokyorevengers/images/1/1c/%D0%A0%D0%B8%D0%BD%D0%B4%D0%BE_%D0%A5%D0%B0%D0%B9%D1%82%D0%B0%D0%BD%D0%B8_%28%D0%BF%D1%80._2003_-_%D0%9C%D0%B0%D0%BD%D0%B3%D0%B0%29.png/revision/latest?cb=20220621202444&path-prefix=ru', 
+                        desc: 'The younger Haitani brother. Specializes in wrestling, submissions, and breaking his opponents\' joints to permanently cripple them.',
+                        quote: 'I\'ll break every joint in your body, one by one.',
+                        gear: { bike: 'Sport Bike', weapon: 'Submission Grappling', outfit: 'Tenjiku Coat / Glasses' },
+                        stats: { power: 86, speed: 89, intel: 82, loyalty: 70 }
+                    },
+                    { 
+                        name: 'Kanji Mochizuki', role: 'Heavenly King', status: 'Alive', div: 'Four Kings',
+                        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7ZK3-ImlXMt6ACdVuxVbe0aqFcxqU5fZMww&s', 
+                        desc: 'Known as Mochi. A massive powerhouse who uses brute physical strength to overwhelm multiple enemies at once.',
+                        quote: 'Strength is the only truth in this world.',
+                        gear: { bike: 'Heavy Cruiser', weapon: 'Raw Mass & Power', outfit: 'Tenjiku Coat / Heavy build' },
+                        stats: { power: 94, speed: 60, intel: 65, loyalty: 80 }
+                    }
+                ]
+            },
+            {
+                id: 'blackdragons',
+                logo: '黒龍',
+                title: 'BLACK DRAGONS',
+                name: '10th Gen BD',
+                desc: 'A legendary gang corrupted by Taiju Shiba into a militarized, hyper-violent elite force ruling the shadows through fear and extortion.',
+                membersCount: '100 Elite Soldiers',
+                generation: '10th Gen',
+                status: 'DEFEATED FACTION',
+                rules: [
+                    'Absolute, religious obedience to the Boss.',
+                    'Generate extreme wealth for the organization.',
+                    'Weakness is a sin punished by extreme violence.'
+                ],
+                themeMain: '#ff003c', 
+                themeSec: '#0033ff',  
+                bgImage: 'https://static.wikia.nocookie.net/tokyo-revengers/images/7/7b/Black_Dragon.png/revision/latest?cb=20200320012627',
+                fxClass: 'fx-snow-layer', 
+                territories: [
+                    { name: 'Udagawacho District', control: 95 },
+                    { name: 'Church Grounds', control: 100 },
+                    { name: 'Commercial Strip', control: 85 },
+                    { name: 'Underground Casinos', control: 90 }
+                ],
+                timeline: [
+                    { year: '1995', event: 'Founded by Shinichiro Sano as a gang of honor.' },
+                    { year: '2005', event: 'Taiju takes over, militarizing the 10th Generation.' },
+                    { year: '2005', event: 'Christmas Showdown: Defeated by Toman and Takemichi.' }
+                ],
+                armory: [
+                    { type: 'Uniform', name: 'White Military Coats', desc: 'Strict white uniforms symbolizing the 10th generation elite.' },
+                    { type: 'Asset', name: 'Extortion Network', desc: 'Massive underground wealth generated by Kokonoi.' },
+                    { type: 'Weapon', name: 'Taiju\'s Fists', desc: 'Hits like a runaway freight train.' }
+                ],
+                members: [
+                    { 
+                        name: 'Taiju Shiba', role: '10th Gen Boss', status: 'Alive', div: 'Commander',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/d/d2/Taiju_Shiba_%28Manga%29.png/revision/latest?cb=20220718074906', 
+                        desc: 'A terrifying giant who mixes deep religious faith with extreme, merciless domestic and gang violence. Commands his troops like a brutal dictator.',
+                        quote: 'God forgives, but the Black Dragons do not.',
+                        gear: { bike: 'Custom Heavy Chopper', weapon: 'Superhuman Strength', outfit: 'BD White Boss Coat / Cross Necklace' },
+                        stats: { power: 99, speed: 72, intel: 80, loyalty: 0 }
+                    },
+                    { 
+                        name: 'Seishu Inui', role: 'Attack Capt.', status: 'Alive', div: 'Vanguard',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/d/d0/Seishu_Inui_%28Manga%29.png/revision/latest?cb=20220412160539', 
+                        desc: 'Known as Inupi. He bears a massive burn scar and carries the heavy legacy and ideology of the 1st generation, waiting for the true successor.',
+                        quote: 'I live only to resurrect the true Black Dragons.',
+                        gear: { bike: 'Yamaha RZ250', weapon: 'Acrobatic Kicking', outfit: 'BD White Uniform / High Heels' },
+                        stats: { power: 85, speed: 84, intel: 78, loyalty: 92 }
+                    },
+                    { 
+                        name: 'Hajime Kokonoi', role: 'Treasurer', status: 'Alive', div: 'Finances',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/c/c4/Hajime_Kokonoi_%282005_-_Manga%29.png/revision/latest?cb=20220411060815', 
+                        desc: 'A financial genius. He sees everything in terms of money and profit, driven by a tragic past loss that broke his perception of value.',
+                        quote: 'Everything in this world has a price tag.',
+                        gear: { bike: 'None', weapon: 'Unlimited Funds', outfit: 'BD White Uniform / Sharp suits' },
+                        stats: { power: 70, speed: 75, intel: 100, loyalty: 50 }
+                    },
+                    { 
+                        name: 'Hakkai Shiba', role: 'Former Member', status: 'Alive', div: 'Defector',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/9/96/Hakkai_Shiba_%282005_-_Manga%29.png/revision/latest?cb=20220411045413', 
+                        desc: 'Taiju\'s younger brother. Pretended to protect his sister but ultimately found his true family and courage in Toman thanks to Mitsuya.',
+                        quote: 'I will stop running away from my fears.',
+                        gear: { bike: 'Unknown', weapon: 'Powerful Strikes', outfit: 'Toman Uniform' },
+                        stats: { power: 84, speed: 82, intel: 65, loyalty: 95 }
+                    },
+                    { 
+                        name: 'Shinichiro Sano', role: '1st Gen Founder', status: 'Deceased', div: 'Legend',
+                        img: 'https://static.wikia.nocookie.net/tokyo-revengers/images/1/1d/Shinichiro_Sano_%28Manga%29.png/revision/latest?cb=20221219161723', 
+                        desc: 'Mikey\'s older brother. He founded the Black Dragons not on violence, but on the spirit of protecting friends. Weak in fights, but unmatched in charisma.',
+                        quote: 'A gang is a shield to protect what\'s important.',
+                        gear: { bike: 'Honda CB250T (Original)', weapon: 'Legendary Charisma', outfit: 'Vintage Biker Gear' },
+                        stats: { power: 50, speed: 60, intel: 90, loyalty: 100 }
+                    }
+                ]
+            }
+        ];
+
+        // Core System State
+        let currentIndex = 0;
+        const impactFrame = document.getElementById('impact-frame');
+        const dynamicBg = document.getElementById('dynamic-bg');
+        const fxLayer = document.getElementById('fx-layer');
+
+        // Animations and DOM Updates
+        function triggerSystemImpact() {
+            impactFrame.style.display = 'block';
+            void impactFrame.offsetWidth; // Reflow
+            impactFrame.classList.add('active');
+            setTimeout(() => {
+                impactFrame.classList.remove('active');
+                impactFrame.style.display = 'none';
+            }, 300);
+        }
+
+        function buildDataVisuals(elementId, value) {
+            const el = document.getElementById(elementId);
+            const valEl = document.getElementById(elementId.replace('stat-', 'val-'));
+            el.style.width = '0%';
+            valEl.innerText = '0';
+            
+            setTimeout(() => {
+                el.style.width = `${value}%`;
+                let current = 0;
+                const increment = value / 25;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= value) {
+                        valEl.innerText = value;
+                        clearInterval(timer);
+                    } else {
+                        valEl.innerText = Math.floor(current);
+                    }
+                }, 20);
+            }, 400);
+        }
+
+        function renderTerritoryMap(territories) {
+            const container = document.getElementById('districts-container');
+            container.innerHTML = '';
+            
+            territories.forEach((dist, i) => {
+                const item = document.createElement('div');
+                item.className = 'district-node-item';
+                item.style.animationDelay = `${i * 0.1}s`;
+                
+                item.innerHTML = `
+                    <div class="dist-header-data">
+                        <span class="dist-name-label">${dist.name}</span>
+                        <span class="dist-perc-value">${dist.control}%</span>
+                    </div>
+                    <div class="dist-track-bar">
+                        <div class="dist-fill-bar" style="width: 0%; transition: width 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) ${0.4 + (i * 0.1)}s;"></div>
+                    </div>
+                `;
+                container.appendChild(item);
+                
+                setTimeout(() => {
+                    item.querySelector('.dist-fill-bar').style.width = `${dist.control}%`;
+                }, 100);
+            });
+        }
+
+        function renderHistoricalTimeline(timeline) {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+            
+            timeline.forEach((event, i) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-event-node';
+                item.style.animationDelay = `${i * 0.15}s`;
+                
+                item.innerHTML = `
+                    <div class="time-year-stamp">${event.year}</div>
+                    <div class="time-connector-node"></div>
+                    <div class="time-desc-text">${event.event}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function renderArmory(armory) {
+            const container = document.getElementById('armory-container');
+            if(!armory) {
+                container.innerHTML = '<p class="manga-description-text">DATA CORRUPTED OR UNAVAILABLE.</p>';
+                return;
+            }
+            container.innerHTML = '';
+            
+            armory.forEach((item, i) => {
+                const card = document.createElement('div');
+                card.className = 'armory-card-item';
+                card.style.animationDelay = `${i * 0.15}s`;
+                
+                let icon = '🗡️';
+                if(item.type === 'Vehicle') icon = '🏍️';
+                if(item.type === 'Uniform') icon = '🧥';
+                if(item.type === 'Asset') icon = '🏢';
+
+                card.innerHTML = `
+                    <div class="armory-icon-box">${icon}</div>
+                    <div class="armory-text-data">
+                        <div class="armory-type-tag">${item.type}</div>
+                        <h4 class="armory-item-name">${item.name}</h4>
+                        <p class="armory-item-desc">${item.desc}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function executeGangOverride(index) {
+            const gang = gangsData[index];
+            triggerSystemImpact();
+            
+            // CSS Variables Overwrite
+            document.documentElement.style.setProperty('--theme-main', gang.themeMain);
+            document.documentElement.style.setProperty('--theme-sec', gang.themeSec);
+
+            // Background & Particles
+            dynamicBg.style.opacity = 0;
+            fxLayer.style.opacity = 0; 
+            
+            setTimeout(() => {
+                dynamicBg.style.backgroundImage = `url('${gang.bgImage}')`;
+                dynamicBg.style.opacity = 0.3;
+                
+                fxLayer.className = `fx-container ${gang.fxClass}`;
+                fxLayer.style.opacity = 1;
+            }, 300);
+
+            setTimeout(() => {
+                // Texts & Stats
+                document.getElementById('gang-logo-text').innerText = gang.logo;
+                document.getElementById('main-title').innerText = gang.title;
+                document.getElementById('gang-name').innerText = gang.name;
+                document.getElementById('gang-desc').innerText = gang.desc;
+                
+                document.getElementById('stat-members').innerText = gang.membersCount;
+                document.getElementById('stat-gen').innerText = gang.generation;
+                document.getElementById('stat-status').innerText = gang.status;
+
+                // Manifesto Array
+                const rulesList = document.getElementById('gang-rules');
+                rulesList.innerHTML = '';
+                gang.rules.forEach(rule => {
+                    const li = document.createElement('li');
+                    li.innerText = rule;
+                    rulesList.appendChild(li);
+                });
+
+                // Complex Data Sections
+                renderTerritoryMap(gang.territories || []);
+                renderHistoricalTimeline(gang.timeline || []);
+                renderArmory(gang.armory || null);
+
+                // Roster Grid
+                const container = document.getElementById('members-container');
+                container.innerHTML = '';
+                
+                gang.members.forEach((member, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'manga-character-card';
+                    card.style.animationDelay = `${i * 0.08}s`;
+                    
+                    card.innerHTML = `
+                        <div class="card-image-wrapper">
+                            <img src="${member.img}" alt="${member.name}" loading="lazy">
+                            <div class="card-halftone-fx"></div>
+                            <div class="card-border-overlay"></div>
+                            <div class="card-glitch-bar"></div>
+                        </div>
+                        <div class="card-text-content">
+                            <h3 class="character-name-title">${member.name}</h3>
+                            <div class="tag-row">
+                                <span class="card-tag role-tag">${member.role}</span>
+                                <span class="card-tag status-tag">${member.status}</span>
+                            </div>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openCharacterModalProfile(member));
+                    container.appendChild(card);
+                });
+            }, 200); 
+        }
+
+        // Event Binds
+        document.getElementById('gang-switcher').addEventListener('click', function() {
+            currentIndex = (currentIndex + 1) % gangsData.length;
+            executeGangOverride(currentIndex);
+        });
+
+        // Advanced Mouse Tracking (Crosshair & Parallax)
+        const crosshairCenter = document.querySelector('.crosshair-center');
+        const crosshairRing = document.querySelector('.crosshair-ring');
+        const crosshairTracker = document.querySelector('.crosshair-tracker');
+        const coordText = document.getElementById('cursor-coords');
+        
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        let ringX = mouseX, ringY = mouseY;
+        let trackX = mouseX, trackY = mouseY;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            crosshairCenter.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+            coordText.innerText = `X:${String(mouseX).padStart(3, '0')} Y:${String(mouseY).padStart(3, '0')}`;
+            
+            const moveX = (window.innerWidth / 2 - mouseX) / 70;
+            const moveY = (window.innerHeight / 2 - mouseY) / 70;
+            dynamicBg.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.15)`;
+        });
+
+        function renderCursorEngine() {
+            ringX += (mouseX - ringX) * 0.25;
+            ringY += (mouseY - ringY) * 0.25;
+            trackX += (mouseX - trackX) * 0.08;
+            trackY += (mouseY - trackY) * 0.08;
+            
+            crosshairRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+            crosshairTracker.style.transform = `translate(${trackX}px, ${trackY}px)`;
+            
+            requestAnimationFrame(renderCursorEngine);
+        }
+        renderCursorEngine();
+
+        // Modal Logic & Tabs
+        const modal = document.getElementById('character-modal');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.modal-tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.target).classList.add('active');
+            });
+        });
+        
+        function openCharacterModalProfile(member) {
+            // Reset tabs to first
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            tabBtns[0].classList.add('active');
+            tabContents[0].classList.add('active');
+
+            // Populate Data
+            document.getElementById('modal-img').src = member.img;
+            document.getElementById('modal-name').innerText = member.name;
+            document.getElementById('modal-role').innerText = member.role;
+            document.getElementById('modal-status').innerText = member.status;
+            document.getElementById('modal-division').innerText = member.div;
+            
+            document.getElementById('modal-desc').innerText = member.desc;
+            document.getElementById('modal-quote').innerText = member.quote;
+            
+            document.getElementById('modal-bike').innerText = member.gear.bike;
+            document.getElementById('modal-weapon').innerText = member.gear.weapon;
+            document.getElementById('modal-outfit').innerText = member.gear.outfit;
+            
+            // Build Stats
+            buildDataVisuals('stat-power', member.stats.power);
+            buildDataVisuals('stat-speed', member.stats.speed);
+            buildDataVisuals('stat-intel', member.stats.intel);
+            buildDataVisuals('stat-loyalty', member.stats.loyalty);
+
+            modal.classList.add('active-state');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function forceCloseModal() {
+            modal.classList.remove('active-state');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('close-modal').addEventListener('click', forceCloseModal);
+        modal.addEventListener('click', (e) => { 
+            if(e.target === modal) forceCloseModal(); 
+        });
+
+        // Initialize System
+        executeGangOverride(0);
+    </script>
+</body>
+</html>
